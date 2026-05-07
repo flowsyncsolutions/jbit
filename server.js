@@ -1,9 +1,13 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import Stripe from 'stripe';
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.join(__dirname, 'public');
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
 
@@ -21,7 +25,15 @@ const services = {
 };
 
 app.use(express.json({ limit: '32kb' }));
-app.use(express.static('public'));
+app.use(express.static(publicDir));
+
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'index.html'));
+});
+
+app.get('/success.html', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'success.html'));
+});
 
 app.get('/api/services', (_req, res) => {
   res.json({
