@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JBIT Custom Websites and Applications</title>
+    <meta
+      name="description"
+      content="Choose a custom website, custom application, or both and start your project through secure Stripe Checkout."
+    >
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="JBIT home">
+        <span class="brand-mark">J</span>
+        <span>JBIT</span>
+      </a>
+      <a class="topbar-link" href="#checkout">Start a project</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Websites and software for growing businesses</p>
+          <h1>Custom digital builds with a clear way to start.</h1>
+          <p class="hero-text">
+            Select a website, a custom application, or both. Your payment is handled through Stripe Checkout and your project details come with the order.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#checkout">Choose services</a>
+            <a class="button secondary" href="mailto:hello@example.com">Ask a question</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Service snapshot">
+          <div>
+            <span class="metric-label">Launch options</span>
+            <strong>Website + App</strong>
+          </div>
+          <div>
+            <span class="metric-label">Payment</span>
+            <strong>Stripe Checkout</strong>
+          </div>
+          <div>
+            <span class="metric-label">Next step</span>
+            <strong>Project intake</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Choose what your business needs.</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Custom Website</h3>
+            <p>Brand-focused pages for credibility, search visibility, and lead generation.</p>
+            <ul>
+              <li>Responsive site design</li>
+              <li>Service and contact pages</li>
+              <li>Basic SEO structure</li>
+            </ul>
+          </article>
+          <article class="service-card">
+            <h3>Custom Application</h3>
+            <p>Purpose-built tools for customer portals, operations, bookings, dashboards, or workflows.</p>
+            <ul>
+              <li>User-focused app experience</li>
+              <li>Database-backed features</li>
+              <li>Deployment-ready foundation</li>
+            </ul>
+          </article>
+          <article class="service-card">
+            <h3>Website + Application</h3>
+            <p>A complete front door for your business and a working tool behind it.</p>
+            <ul>
+              <li>Unified brand and user flow</li>
+              <li>Shared intake and launch plan</li>
+              <li>Best for larger builds</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="checkout-section" id="checkout" aria-labelledby="checkout-title">
+        <div class="checkout-copy">
+          <p class="eyebrow">Secure checkout</p>
+          <h2 id="checkout-title">Start your project.</h2>
+          <p>
+            These prices are starter deposits. Final scope can be confirmed after checkout and intake.
+          </p>
+        </div>
+
+        <form class="checkout-form" id="checkout-form">
+          <fieldset class="service-picker">
+            <legend>Select service</legend>
+
+            <label class="choice">
+              <input type="checkbox" name="service" value="website" data-amount="150000">
+              <span>
+                <strong>Custom Website</strong>
+                <small>$1,500 project deposit</small>
+              </span>
+            </label>
+
+            <label class="choice">
+              <input type="checkbox" name="service" value="application" data-amount="250000">
+              <span>
+                <strong>Custom Application</strong>
+                <small>$2,500 project deposit</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="form-grid">
+            <label>
+              Business name
+              <input name="businessName" type="text" autocomplete="organization" placeholder="Your business">
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            </label>
+          </div>
+
+          <label>
+            Project notes
+            <textarea name="projectNotes" rows="4" placeholder="Tell me what you want to build."></textarea>
+          </label>
+
+          <div class="checkout-footer">
+            <div>
+              <span class="total-label">Due today</span>
+              <strong id="total">$0</strong>
+            </div>
+            <button class="button primary" type="submit">Continue to Stripe</button>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

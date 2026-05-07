@@ -1,0 +1,19 @@
+{
+  "name": "jbit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Service checkout page for custom websites and applications.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "stripe": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
